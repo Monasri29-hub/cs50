@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CS50 Web Voyager</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; padding: 40px; }
+        #console { background: black; border: 1px solid #333; height: 400px; overflow-y: scroll; padding: 10px; font-family: monospace; }
+        input { padding: 10px; width: 300px; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; }
+        .log-entry { margin-bottom: 5px; border-bottom: 1px solid #222; padding-bottom: 2px; }
+    </style>
+</head>
+<body>
+    <h1>🤖 Agentic Web Voyager</h1>
+    <input id="url" type="text" value="https://www.google.com">
+    <input id="goal" type="text" placeholder="Enter goal (e.g. Find store)">
+    <button onclick="start()">Launch Agent</button>
+
+    <div id="console"></div>
+
+    <script>
+        var socket = io();
+        var consoleDiv = document.getElementById('console');
+
+        socket.on('status', function(data) {
+            var div = document.createElement('div');
+            div.className = 'log-entry';
+            div.innerText = data.msg;
+            consoleDiv.appendChild(div);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        });
+
+        function start() {
+            consoleDiv.innerHTML = ''; // Clear logs
+            socket.emit('start_task', {
+                url: document.getElementById('url').value,
+                goal: document.getElementById('goal').value
+            });
+        }
+    </script>
+</body>
+</html>
